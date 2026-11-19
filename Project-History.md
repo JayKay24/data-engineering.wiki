@@ -68,10 +68,13 @@ timeline
 
 ---
 
-## 🚀 Phase 7: Monorepo Consolidation & Pants-Pinned Containers (PRs #24–#25)
+## 🚀 Phase 7: Monorepo Consolidation & Pants-Pinned Containers (PRs #24–#26+)
 
 - **PR [#24](https://github.com/JayKay24/data-engineering/pull/24), [#25](https://github.com/JayKay24/data-engineering/pull/25)**:
   - Consolidated the entire repository around top-level **`projects/ecommerce/`** and **`projects/common/`**, retiring the standalone instructional sub-projects (`essentials`, `ingestion`, `transformation`, `storage`, `quality`) and removing unused `openpyxl` + CI AI reviewer scripts.
   - Folded every retained capability directly into the e-commerce platform: **PyDeequ** Spark checks (`quality_checks.py`), **PostgreSQL OLTP dimension sync** (`oltp_sync/`) with enriched dbt marts (`customer_segment_spending`, `brand_category_performance`), **Great Expectations** Gold warehouse suites (`quality/`), lock-resilient `connect_duckdb_readonly` snapshots (`duckdb_utils.py`), and optional **GCS/BigQuery sync** (`cloud_sync/`).
   - Enabled `pants.backend.docker` and rewrote all three Dockerfiles (`batch_layer`, `orchestration`, `viz`) to derive exact package pins and DuckDB CLI versions from `3rdparty/user_reqs.lock`, isolating Airflow's task runtime in `/opt/pipeline-venv`.
   - Expanded the Streamlit dashboard with **Customer & Brand Intelligence** and **Data Quality & Pipeline Health** tabs, and pinned `scipy<1.15.0` in `3rdparty/constraints.txt` for macOS `arm64` compatibility.
+- **PR [#26](https://github.com/JayKay24/data-engineering/pull/26) & Wiki Sync Automation**:
+  - Standardized Google-style docstrings, type hints, and inline comments across `oltp_sync/sync_dimensions.py`, `quality/validate_ecommerce.py`, and `cloud_sync/export_to_gcp.py`.
+  - Brought the GitHub Wiki under version control in `docs/wiki/` with automated link/anchor/Mermaid validation (`docs/validate_wiki.py`) and GitHub Actions mirror synchronization (`.github/workflows/wiki-sync.yml`) to `data-engineering.wiki.git` on pushes to `develop` and `master`.
